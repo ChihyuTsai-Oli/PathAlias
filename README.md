@@ -28,7 +28,7 @@ This is not a `.lnk` shortcut and not a second copy. Editing or deleting a file 
 4. Check that the preview reads “alias → original folder”, then choose Create link
 5. Paste the alias path into the other program
 
-`build.ps1` produces a portable `PathAlias.exe`. A published Release is not available yet.
+Download [PathAlias.exe](https://github.com/ChihyuTsai-Oli/PathAlias/releases/download/v0.1.0/PathAlias.exe) (0.1.0) and run it as administrator. `build.ps1` can rebuild the same program from source.
 
 ## Deleting a link
 

@@ -8,7 +8,7 @@
 
 ## 2. 已驗證的技術基礎
 
-使用者已實測 Windows Symbolic Link 可讓原本因中文路徑無法開啟的 OctaneRender 檔案正常開啟。詳細背景見 `中文路徑替代方案_Symbolic_Link.md`。
+使用者已實測 Windows Symbolic Link 可讓原本因中文路徑無法開啟的 OctaneRender 檔案正常開啟。
 
 本工具建立的是檔案系統層級的目錄符號連結，不是 `.lnk` 捷徑，也不是資料夾複本。第一版統一使用 Symbolic Link，不混用 Junction。
 

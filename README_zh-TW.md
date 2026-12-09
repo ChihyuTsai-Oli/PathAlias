@@ -28,7 +28,7 @@ An open-source workflow automation tool developed by **蔡智聿 (Chihyu Tsai)**
 4. 確認預覽是「Alias → 原始資料夾」後，按 Create link
 5. 把 Alias 路徑貼到其他軟體使用
 
-免安裝的 `PathAlias.exe` 可用 `build.ps1` 產生。正式 Release 尚未提供。
+下載 [PathAlias.exe](https://github.com/ChihyuTsai-Oli/PathAlias/releases/download/v0.1.0/PathAlias.exe)（0.1.0），以系統管理員身分執行。同一支程式也可由 `build.ps1` 從原始碼重新打包。
 
 ## 刪除連結
 
