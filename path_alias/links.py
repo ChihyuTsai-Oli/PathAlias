@@ -8,18 +8,22 @@ from path_alias.validation import validate_create
 IO_REPARSE_TAG_SYMLINK = 0xA000000C
 FILE_ATTRIBUTE_DIRECTORY = 0x10
 
-STATUS_OK = "有效"
-STATUS_TARGET_MISSING = "目標不存在或暫時不可存取"
-STATUS_MISSING = "連結不存在"
-STATUS_RETARGETED = "指向已變更"
-STATUS_WRONG_TYPE = "類型不符"
-STATUS_UNVERIFIED = "無法驗證"
+STATUS_OK = "Valid"
+STATUS_TARGET_MISSING = "Target missing or unavailable"
+STATUS_MISSING = "Link missing"
+STATUS_RETARGETED = "Target changed"
+STATUS_WRONG_TYPE = "Wrong type"
+STATUS_UNVERIFIED = "Unable to verify"
 
 PRIVILEGE_MESSAGE = (
-    "權限不足，無法建立符號連結。請啟用 Windows 開發人員模式，"
-    "或以系統管理員身分重新啟動後再試。這個程式不會自行修改系統設定。"
+    "Windows denied permission to create a symbolic link. "
+    "Turn on Developer Mode, or start this program again as administrator. "
+    "This program will not change that setting itself."
 )
-SAVE_FAILED_MESSAGE = "連結已經建立，但管理紀錄沒有寫入。請按「重新寫入紀錄」，不要再建立一次。"
+SAVE_FAILED_MESSAGE = (
+    "The link was created, but the record was not saved. "
+    "Choose Save record again. Do not create it again."
+)
 
 
 class LinkError(Exception):
@@ -57,7 +61,7 @@ def create_directory_link(target: str, alias: str) -> None:
     except OSError as exc:
         if getattr(exc, "winerror", None) == 1314:
             raise LinkError(PRIVILEGE_MESSAGE) from exc
-        raise LinkError(f"無法建立連結：{exc}") from exc
+        raise LinkError(f"Could not create the link: {exc}") from exc
 
 
 def inspect(alias: str, expected_target: str) -> str:
@@ -86,7 +90,7 @@ def inspect(alias: str, expected_target: str) -> str:
 def verify_created(alias: str, expected_target: str) -> None:
     status = inspect(alias, expected_target)
     if status != STATUS_OK:
-        raise LinkError(f"連結已建立，但驗證沒有通過（{status}）。請先檢查這個位置，不要直接再建立一次。")
+        raise LinkError(f"The link was created, but the check did not pass ({status}). Look at this location before trying again.")
 
 
 def remove_directory_link(alias: str, expected_target: str) -> str:
@@ -95,19 +99,19 @@ def remove_directory_link(alias: str, expected_target: str) -> str:
     if status == STATUS_MISSING:
         return "record_only"
     if status not in (STATUS_OK, STATUS_TARGET_MISSING):
-        raise LinkError(f"已停止移除。目前狀態是「{status}」，不會刪除這個位置的內容。")
+        raise LinkError(f"Removal stopped. The status is \"{status}\". Nothing at this location was deleted.")
     if not is_directory_symlink(alias):
-        raise LinkError("已停止移除。這個位置已不是目錄符號連結。")
+        raise LinkError("Removal stopped. This location is no longer a directory symbolic link.")
     try:
         current = os.readlink(alias)
     except OSError as exc:
-        raise LinkError("已停止移除。無法再次確認連結指向。") from exc
+        raise LinkError("Removal stopped. The link target could not be checked again.") from exc
     if not same_target(current, expected_target):
-        raise LinkError("已停止移除。連結指向與紀錄不一致。")
+        raise LinkError("Removal stopped. The link target does not match the record.")
     try:
         os.rmdir(alias)
     except OSError as exc:
-        raise LinkError(f"已停止移除。無法只移除連結本身：{exc}") from exc
+        raise LinkError(f"Removal stopped. The link itself could not be removed: {exc}") from exc
     return "removed"
 
 
@@ -126,7 +130,7 @@ def retry_record(store, alias: str, target: str) -> None:
     """只補寫管理紀錄，不再建立連結。"""
     status = inspect(alias, target)
     if status not in (STATUS_OK, STATUS_TARGET_MISSING):
-        raise LinkError("這個位置與要記錄的目標不符，沒有寫入。")
+        raise LinkError("This location does not match the target to record. Nothing was saved.")
     parent = os.path.dirname(os.path.normpath(alias))
     try:
         store.remember(alias, target, parent)
@@ -140,8 +144,8 @@ def remove_managed(store, alias: str, target: str) -> str:
         store.forget(alias)
     except StorageError as exc:
         if result == "removed":
-            raise LinkError("連結已經移除，但管理紀錄沒有清掉。請按重新整理後再試。") from exc
-        raise LinkError("管理紀錄沒有清掉，原檔已保留。") from exc
+            raise LinkError("The link was removed, but the record was not cleared. Choose Refresh and try again.") from exc
+        raise LinkError("The record was not cleared. The original file was kept.") from exc
     return result
 
 

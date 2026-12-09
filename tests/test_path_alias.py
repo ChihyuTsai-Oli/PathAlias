@@ -27,7 +27,7 @@ from path_alias.links import (
     retry_record,
 )
 from path_alias.storage import StorageError, Store
-from path_alias.ui import alias_from_parent, icon_file, preview_text
+from path_alias.ui import alias_from_parent, compose_alias, icon_file, live_message, preview_text
 from path_alias.validation import ValidationError, paths_from_sync_info, validate_create
 
 
@@ -78,7 +78,7 @@ class ValidationTests(TempCase):
     def test_chinese_alias_is_rejected(self):
         with self.assertRaises(ValidationError) as caught:
             validate_create(self.target, os.path.join(self.alias_parent, "金獅"), [])
-        self.assertIn("非英文", self.assert_message(caught))
+        self.assertIn("English", self.assert_message(caught))
 
     def test_illegal_character_is_rejected(self):
         with self.assertRaises(ValidationError):
@@ -87,7 +87,7 @@ class ValidationTests(TempCase):
     def test_reserved_name_is_rejected(self):
         with self.assertRaises(ValidationError) as caught:
             validate_create(self.target, os.path.join(self.alias_parent, "CON.txt"), [])
-        self.assertIn("保留名稱", caught.exception.message)
+        self.assertIn("reserved", caught.exception.message)
 
     def test_trailing_space_and_dot_are_rejected(self):
         with self.assertRaises(ValidationError):
@@ -108,8 +108,9 @@ class ValidationTests(TempCase):
 
     def test_existing_directory_file_are_not_overwritten(self):
         os.mkdir(self.alias)
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(ValidationError) as occupied:
             validate_create(self.target, self.alias, [])
+        self.assertIn("does not exist yet", occupied.exception.message)
         self.assertTrue(os.path.isdir(self.alias))
         os.rmdir(self.alias)
         with open(self.alias, "w", encoding="utf-8") as handle:
@@ -124,21 +125,21 @@ class ValidationTests(TempCase):
         os.makedirs(source)
         with self.assertRaises(ValidationError) as same:
             validate_create(source, source, [])
-        self.assertIn("同一個位置", same.exception.message)
+        self.assertIn("same location", same.exception.message)
         inside = os.path.join(source, "Alias")
         with self.assertRaises(ValidationError) as nested:
             validate_create(source, inside, [])
-        self.assertIn("循環", nested.exception.message)
+        self.assertIn("loop", nested.exception.message)
         parent = os.path.join(self.root, "links")
         os.makedirs(os.path.join(parent, "child"))
         with self.assertRaises(ValidationError) as upward:
             validate_create(os.path.join(parent, "child"), parent, [])
-        self.assertIn("循環", upward.exception.message)
+        self.assertIn("loop", upward.exception.message)
 
     def test_sync_root_is_rejected_without_naming_a_product(self):
         with self.assertRaises(ValidationError) as caught:
             validate_create(self.target, self.alias, [self.alias_parent])
-        self.assertIn("同步資料夾", caught.exception.message)
+        self.assertIn("synced folder", caught.exception.message)
         self.assertNotIn("Dropbox", caught.exception.message)
 
     def test_relative_alias_is_rejected(self):
@@ -312,9 +313,33 @@ class InterfaceHelperTests(unittest.TestCase):
             os.mkdir(parent)
             before = set(os.listdir(parent))
             chosen = alias_from_parent(parent)
-            self.assertTrue(chosen.endswith("\\"))
+            self.assertEqual(os.path.normpath(parent), chosen)
             self.assertFalse(os.path.exists(os.path.join(parent, "leaf")))
             self.assertEqual(before, set(os.listdir(parent)))
+
+    def test_parent_without_name_asks_for_a_new_name(self):
+        with tempfile.TemporaryDirectory(dir=_ascii_base()) as root:
+            parent = os.path.join(root, "parent")
+            source = os.path.join(root, "source")
+            os.mkdir(parent)
+            os.mkdir(source)
+            message = live_message(source, parent, "", [])
+        self.assertIn("new link name", message)
+        self.assertNotIn("already exists", message)
+        joined = compose_alias(parent, "U.TECH")
+        self.assertTrue(joined.endswith(os.path.join("parent", "U.TECH")))
+        self.assertFalse(os.path.exists(joined))
+
+    def test_pasted_full_path_is_checked(self):
+        with tempfile.TemporaryDirectory(dir=_ascii_base()) as root:
+            parent = os.path.join(root, "parent")
+            source = os.path.join(root, "source")
+            os.mkdir(parent)
+            os.mkdir(source)
+            full = os.path.join(parent, "U.TECH")
+            self.assertEqual(full, compose_alias(full, ""))
+            message = live_message(source, full, "", [])
+        self.assertEqual("Ready to create.", message)
 
     def test_preview_shows_direction(self):
         text = preview_text(r"D:\Alias\Jinshi", r"E:\原始")

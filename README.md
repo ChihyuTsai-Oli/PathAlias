@@ -22,38 +22,34 @@ This is not a `.lnk` shortcut and not a second copy. Editing or deleting a file 
 
 ## Quick start
 
-1. With Python 3 available, run `python main.py` in this folder
+1. Start as administrator. Run `python main.py`, or open `PathAlias.exe`
 2. Choose the original folder
-3. Enter a full pure-English alias path. The parent folder must already exist. Browse selects only that parent and does not create the final folder
-4. Check that the preview reads “alias → original folder”, then create the link
+3. **Parent folder** selects an existing parent only. **New link name** is a name that does not exist yet. The file dialog cannot create that final name
+4. Check that the preview reads “alias → original folder”, then choose Create link
 5. Paste the alias path into the other program
 
 `build.ps1` produces a portable `PathAlias.exe`. A published Release is not available yet.
 
+## Deleting a link
+
+The link can be deleted directly in File Explorer. That removes the link. The original folder stays. Do not open the link and delete the files inside it. That deletes the same files in the original folder.
+
+The list in the program is only a record on this computer. After File Explorer deletes the link, choose Refresh. The status becomes Link missing. Remove then clears that record only.
+
 ## System requirements
 
 - **Windows 10 or Windows 11**
-- Creating a symbolic link may require Windows Developer Mode, or starting the program again as administrator. The program does not change that setting itself
+- Creating a symbolic link requires running as administrator. The program does not change that setting itself
 
-The window is Traditional Chinese. Path names and the words Alias and Target stay in English.
+The window is in English.
 
 ## Support
 
 - [Discussions](https://github.com/ChihyuTsai-Oli/PathAlias/discussions): ask questions and share your experience
 - [Issues](https://github.com/ChihyuTsai-Oli/PathAlias/issues): report bugs or suggest improvements
 
-Path Alias is a solo project by an architect and interior designer. AI assists with code and documentation; requirements, design decisions, and production checks stay with the author.
-
 Response times vary with project workload.
 
-## Related projects
+## License
 
-- [LoopFlow｜Half-automatic 2D/3D Sync](https://github.com/ChihyuTsai-Oli/LoopFlow)
-- [LoopFlow｜Rhino to Blender Sync](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync)
-- [LoopFlow｜Rhino to Octane Sync](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync)
-- [LoopFlow｜Rhino to MEP Sync](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-MEP-Sync)
-- [LoopFlow｜R2X Toolbar](https://github.com/ChihyuTsai-Oli/LoopFlow_R2X)
-
-## License and credits
-
-Released under the [MIT License](./LICENSE). See [CREDITS](./CREDITS.md).
+Released under the [MIT License](./LICENSE).

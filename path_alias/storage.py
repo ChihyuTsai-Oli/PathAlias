@@ -35,11 +35,11 @@ class Store:
                 raw = handle.read()
             data = json.loads(raw)
         except (OSError, json.JSONDecodeError) as exc:
-            raise StorageError("設定檔無法讀取，已保留原檔，沒有覆寫。") from exc
+            raise StorageError("The settings file could not be read. The original file was kept and was not overwritten.") from exc
         if not isinstance(data, dict) or data.get("schema_version") != SCHEMA:
-            raise StorageError("設定檔的格式無法辨認，已保留原檔，沒有覆寫。")
+            raise StorageError("The settings file format was not recognized. The original file was kept and was not overwritten.")
         if not isinstance(data.get("aliases"), list):
-            raise StorageError("設定檔的格式無法辨認，已保留原檔，沒有覆寫。")
+            raise StorageError("The settings file format was not recognized. The original file was kept and was not overwritten.")
         data.setdefault("last_alias_parent", "")
         return data
 
@@ -61,7 +61,7 @@ class Store:
                     os.remove(temporary)
             except OSError:
                 pass
-            raise StorageError("設定檔寫入失敗，原有紀錄已保留。") from exc
+            raise StorageError("The settings file could not be written. The existing record was kept.") from exc
 
     def remember(self, alias_path: str, target_path: str, last_parent: str = "") -> dict:
         data = self.load()

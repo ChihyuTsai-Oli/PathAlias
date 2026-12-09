@@ -22,38 +22,34 @@ An open-source workflow automation tool developed by **蔡智聿 (Chihyu Tsai)**
 
 ## 快速開始
 
-1. 這個資料夾已安裝 Python 3 時，執行 `python main.py`
+1. 以系統管理員身分啟動。可執行 `python main.py`，或開啟 `PathAlias.exe`
 2. 選擇原始資料夾
-3. 輸入純英文的 Alias 完整路徑。上層資料夾必須已經存在；瀏覽只選上層，不會建立最末層
-4. 確認預覽是「Alias → 原始資料夾」後，按建立連結
+3. **Parent folder** 只選已經存在的上層。**New link name** 輸入尚未存在的名稱。檔案總管的選擇窗不能用來新增這層名稱
+4. 確認預覽是「Alias → 原始資料夾」後，按 Create link
 5. 把 Alias 路徑貼到其他軟體使用
 
 免安裝的 `PathAlias.exe` 可用 `build.ps1` 產生。正式 Release 尚未提供。
 
+## 刪除連結
+
+可以在檔案總管直接刪除這個連結。刪掉的是連結本身，原始資料夾還在。不要先打開連結，再刪裡面的檔案；那樣會刪到原始資料夾裡的同一份檔案。
+
+軟體裡的清單只是這台電腦的紀錄。檔案總管刪掉連結後，按 Refresh，狀態會變成 Link missing。再按 Remove，只清掉這筆紀錄。
+
 ## 系統需求
 
 - **Windows 10 或 Windows 11**
-- 建立符號連結時，Windows 可能要求開啟開發人員模式，或以系統管理員身分重新啟動。程式不會自行修改這項設定
+- 建立符號連結必須以系統管理員身分執行。程式不會自行修改這項設定
 
-介面為正體中文，路徑與按鈕中的 Alias、Target 等詞維持英文。
+介面為英文。
 
 ## 支援與回報
 
 - [Discussions](https://github.com/ChihyuTsai-Oli/PathAlias/discussions)：提問與分享使用經驗
 - [Issues](https://github.com/ChihyuTsai-Oli/PathAlias/issues)：回報錯誤或提出建議
 
-Path Alias 是由建築及室內設計師從實際工作中發展的單人專案。程式開發與文件整理使用 AI 協助；需求、設計決策與實務驗證仍以作者本人的專業經驗為基礎。
-
 維護與回覆速度會依工作狀況調整。
 
-## 相關專案
+## 授權
 
-- [LoopFlow｜Half-automatic 2D/3D Sync](https://github.com/ChihyuTsai-Oli/LoopFlow/blob/main/README_zh-TW.md)
-- [LoopFlow｜Rhino to Blender Sync](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/blob/main/README_zh-TW.md)
-- [LoopFlow｜Rhino to Octane Sync](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/blob/main/README_zh-TW.md)
-- [LoopFlow｜Rhino to MEP Sync](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-MEP-Sync/blob/main/README_zh-TW.md)
-- [LoopFlow｜R2X Toolbar](https://github.com/ChihyuTsai-Oli/LoopFlow_R2X/blob/main/README_zh-TW.md)
-
-## 授權與致謝
-
-本專案採用 [MIT License](./LICENSE) 發布。開發背景與致謝請參考 [CREDITS](./CREDITS.md)。
+本專案採用 [MIT License](./LICENSE) 發布。

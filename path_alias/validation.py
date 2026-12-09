@@ -40,26 +40,26 @@ def _components(path: str):
 
 def validate_alias_syntax(alias: str) -> None:
     if alias is None or alias.strip() == "":
-        raise ValidationError("請輸入完整的 Alias 路徑。")
+        raise ValidationError("Enter a full alias path.")
     if any(ord(ch) > 127 for ch in alias):
-        raise ValidationError("Alias 路徑只能使用英文、數字與一般符號，不能包含中文或其他非英文文字。")
+        raise ValidationError("The alias path can only use English letters, numbers, and ordinary symbols.")
     if any(ord(ch) < 32 for ch in alias):
-        raise ValidationError("Alias 路徑含有不允許的字元。")
+        raise ValidationError("The alias path contains a character that is not allowed.")
     if not is_full_absolute(alias):
-        raise ValidationError("Alias 必須是完整絕對路徑。")
+        raise ValidationError("The alias must be a full absolute path.")
     components = _components(alias)
     if not components:
-        raise ValidationError("Alias 必須包含連結名稱，不能只寫磁碟機。")
+        raise ValidationError("The alias must include a link name, not only a drive.")
     for part in components:
         if part in (".", ".."):
-            raise ValidationError("Alias 路徑含有不允許的字元。")
+            raise ValidationError("The alias path contains a character that is not allowed.")
         if any(ch in _ILLEGAL for ch in part):
-            raise ValidationError("Alias 路徑含有 Windows 不允許的字元。")
+            raise ValidationError("The alias path contains a character Windows does not allow.")
         if part.endswith(" ") or part.endswith("."):
-            raise ValidationError("Alias 的資料夾名稱不能以空格或句點結尾。")
+            raise ValidationError("A folder name in the alias cannot end with a space or a period.")
         stem = part.split(".", 1)[0].upper()
         if stem in _RESERVED or part.upper() in _RESERVED:
-            raise ValidationError(f"Alias 使用了 Windows 保留名稱：{part}")
+            raise ValidationError(f"The alias uses a reserved Windows name: {part}")
 
 
 def comparable(path: str) -> str:
@@ -121,24 +121,24 @@ def _under_sync_root(alias_real: str, sync_roots) -> bool:
 
 def validate_create(target: str, alias: str, sync_roots=None) -> None:
     if target is None or str(target).strip() == "":
-        raise ValidationError("請選擇原始資料夾。")
+        raise ValidationError("Choose the original folder.")
     target = str(target)
     alias = "" if alias is None else str(alias)
     validate_alias_syntax(alias)
     if not is_full_absolute(target):
-        raise ValidationError("請使用原始資料夾的完整路徑。")
+        raise ValidationError("Use the full path of the original folder.")
     if not os.path.isdir(target):
-        raise ValidationError("找不到原始資料夾，或目前無法存取。")
+        raise ValidationError("The original folder was not found, or it cannot be opened.")
     target_real = comparable(target)
     alias_real = comparable(alias)
     if target_real == alias_real:
-        raise ValidationError("原始資料夾與 Alias 不能是同一個位置。")
+        raise ValidationError("The original folder and the alias cannot be the same location.")
     if is_inside(alias_real, target_real) or is_inside(target_real, alias_real):
-        raise ValidationError("這個路徑會形成循環，已停止。")
+        raise ValidationError("This path would loop back on itself. Stopped.")
     if os.path.lexists(alias):
-        raise ValidationError("這個位置已經有檔案或資料夾，不會覆寫。")
+        raise ValidationError("This path already exists. Choose a name that does not exist yet. Nothing was overwritten.")
     parent = os.path.dirname(os.path.normpath(alias))
     if not parent or not os.path.isdir(parent):
-        raise ValidationError("Alias 的上層資料夾不存在。請先建立上層，工具不會自動建立多層資料夾。")
+        raise ValidationError("The parent folder of the alias does not exist. Create that parent first. This tool does not create intermediate folders.")
     if _under_sync_root(alias_real, sync_roots):
-        raise ValidationError("Alias 在同步資料夾裡。請改到同步範圍之外。")
+        raise ValidationError("The alias is inside a synced folder. Choose a location outside it.")
