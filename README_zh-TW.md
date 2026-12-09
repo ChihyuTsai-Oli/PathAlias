@@ -8,6 +8,8 @@ An open-source workflow automation tool developed by **蔡智聿 (Chihyu Tsai)**
 
 > 為不是純英文的資料夾建立一條純英文路徑。
 
+下載 [PathAlias.exe](https://github.com/ChihyuTsai-Oli/PathAlias/releases/download/v0.1.0/PathAlias.exe)（0.1.0）。
+
 有些軟體無法開啟路徑裡含有中文或其他非英文字的檔案。Path Alias 在你指定的純英文位置建立一個目錄符號連結，讓那些軟體改走這條路徑。原始資料夾維持原處，不會被搬移或複製。
 
 這不是 `.lnk` 捷徑，也不是另一份複本。經由 Alias 修改或刪除檔案，會改到原始資料夾裡的同一份檔案。既有檔案裡已經寫死的舊路徑不會被改寫。
@@ -28,7 +30,7 @@ An open-source workflow automation tool developed by **蔡智聿 (Chihyu Tsai)**
 4. 確認預覽是「Alias → 原始資料夾」後，按 Create link
 5. 把 Alias 路徑貼到其他軟體使用
 
-下載 [PathAlias.exe](https://github.com/ChihyuTsai-Oli/PathAlias/releases/download/v0.1.0/PathAlias.exe)（0.1.0），以系統管理員身分執行。同一支程式也可由 `build.ps1` 從原始碼重新打包。
+同一支程式也可由 `build.ps1` 從原始碼重新打包。
 
 ## 刪除連結
 

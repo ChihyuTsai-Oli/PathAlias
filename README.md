@@ -8,6 +8,8 @@ An open-source workflow automation tool developed by **蔡智聿 (Chihyu Tsai)**
 
 > Give a folder whose path is not pure English a pure-English path.
 
+Download [PathAlias.exe](https://github.com/ChihyuTsai-Oli/PathAlias/releases/download/v0.1.0/PathAlias.exe) (0.1.0).
+
 Some programs cannot open a file when the path contains Chinese or other non-English text. Path Alias creates a directory symbolic link at a pure-English location you choose, and those programs use that path instead. The original folder stays where it is. Nothing is moved or copied.
 
 This is not a `.lnk` shortcut and not a second copy. Editing or deleting a file through the alias changes the same file in the original folder. Paths already saved inside existing files are left as they are.
@@ -28,7 +30,7 @@ This is not a `.lnk` shortcut and not a second copy. Editing or deleting a file 
 4. Check that the preview reads “alias → original folder”, then choose Create link
 5. Paste the alias path into the other program
 
-Download [PathAlias.exe](https://github.com/ChihyuTsai-Oli/PathAlias/releases/download/v0.1.0/PathAlias.exe) (0.1.0) and run it as administrator. `build.ps1` can rebuild the same program from source.
+`build.ps1` can rebuild the same program from source.
 
 ## Deleting a link
 
